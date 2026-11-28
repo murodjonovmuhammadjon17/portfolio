@@ -200,6 +200,8 @@ export function CaseView({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key !== "Escape" && el?.closest?.('[role="tablist"]')) return;
       if (e.key === "Escape") back();
       else if (e.key === "ArrowRight") go(next, nextBtn.current);
       else if (e.key === "ArrowLeft") go(prev, prevBtn.current);
@@ -220,6 +222,22 @@ export function CaseView({
       },
       reduce ? 0 : 180,
     );
+  };
+
+  const onShelfKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const tabs = Array.from(
+      e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    );
+    const cur = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (cur < 0) return;
+    e.preventDefault();
+    const k = Math.min(
+      tabs.length - 1,
+      Math.max(0, cur + (e.key === "ArrowRight" ? 1 : -1)),
+    );
+    tabs[k]?.focus();
+    pick(k);
   };
 
   const chapter = chapters[panel] ?? chapters[0];
@@ -275,7 +293,7 @@ export function CaseView({
           className="aspect-[3/4] max-h-[28vh] w-[min(40%,24vh)] justify-self-center md:max-h-[70vh] md:w-[min(100%,44vh)]"
         />
         <div
-          className={`min-h-0 overflow-auto px-1.5 pb-10 pt-1.5 md:h-full md:pb-[30px] ${fade}`}
+          className={`min-h-0 self-stretch overflow-y-auto overscroll-contain px-1.5 pb-10 pt-1.5 md:h-full md:self-auto md:pb-[30px] ${fade}`}
         >
           {type && (
             <div className="text-[11px] font-semibold uppercase tracking-[.12em] opacity-70">
@@ -288,7 +306,7 @@ export function CaseView({
 
           <div
             role="tablist"
-            aria-label="Chapters"
+            aria-label="Chapters" onKeyDown={onShelfKey}
             className="mt-3 flex items-end gap-1 overflow-x-auto px-1.5 pt-[26px]"
           >
             <span aria-hidden="true" className="m-auto" />
@@ -358,9 +376,9 @@ export function CaseView({
           <span className="text-[clamp(10px,1vw,12px)] font-semibold uppercase tracking-[.14em] opacity-80">
             {`Case ${pad(index + 1)}${type ? ` \u00b7 ${type}` : ""}`}
           </span>
-          <h2 className="font-serif text-[clamp(26px,4vw,46px)] font-semibold leading-[1.05]">
+          <p className="font-serif text-[clamp(26px,4vw,46px)] font-semibold leading-[1.05]">
             {title}
-          </h2>
+          </p>
           <span className="text-[clamp(10px,1vw,12px)] font-semibold uppercase tracking-[.14em] opacity-80">
             {subtitle}
           </span>

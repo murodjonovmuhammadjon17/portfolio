@@ -21,6 +21,13 @@ const themes: Record<string, CaseTheme> = {
     vk: "#2A1205",
     a: "#EA580C",
   },
+  "aegis-vpn": {
+    book: "#1E1B4B",
+    ink: "#C7D2FE",
+    glow: "#818CF8",
+    vk: "#0F0B2E",
+    a: "#6366F1",
+  },
   squaddrop: {
     book: "#07130D",
     ink: "#39F58A",

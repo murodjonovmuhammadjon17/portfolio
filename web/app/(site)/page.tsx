@@ -27,6 +27,12 @@ export default async function HomePage() {
   // The dashed card shows only where the grid row would be incomplete:
   // 2 columns (600-899px) and 3 columns (900px and wider).
   const n = selected.length;
+  const done = selected.filter((p) => p.caseStudySlug).length;
+  const workIntro = `${n} ${n === 1 ? "project" : "projects"}, from research to interface. ${
+    done === n
+      ? "Open one to read the case."
+      : `${done} with a full case study, the rest are coming.`
+  }`;
   const show2 = n % 2 !== 0;
   const show3 = n % 3 !== 0;
   const wide3 = (3 - (n % 3)) % 3 > 1;
@@ -52,7 +58,13 @@ export default async function HomePage() {
                 Contact
               </Button>
             </div>
-            <p className="mb-7 text-[11px] text-muted">{home.hero.status}</p>
+            <p className="mb-7 inline-flex items-center gap-2 rounded-pill bg-surface px-3 py-1.5 text-[13px] text-ink">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#2F9E5B]"
+              />
+              {home.hero.status}
+            </p>
           </div>
           <Image
             src="/img/avatarfoto.png"
@@ -69,7 +81,7 @@ export default async function HomePage() {
       <Section
         id="work"
         title="Selected work"
-        intro={`${n} ${n === 1 ? "project" : "projects"}, from research to interface. Open one to read the case.`}
+        intro={workIntro}
       >
         <div className="grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 min-[900px]:grid-cols-3">
           {selected.map((p) => (
