@@ -16,7 +16,7 @@ export async function Shell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="px-3 py-3 md:px-8 md:py-8">
+    <div className="px-3 pb-10 pt-3.5 md:px-8 md:pb-[60px] md:pt-[42px]">
       <JsonLd
         data={{
           "@context": "https://schema.org",

@@ -2,23 +2,24 @@
 
 @theme {
   /* Colors from Figma: Design System / Color */
-  --color-paper-1: #E9DCAE;
+  --color-paper-1: #CFC08A;
   --color-paper-2: #D9C58A;
   --color-surface: #FFFFFF;
-  --color-ink: #000000;
-  --color-muted: #555555;
-  --color-line: #E8E4D8;
-  --color-chip: #F5F2E8;
+  --color-ink: #161616;
+  --color-muted: #6D6A60;
+  --color-line: #E8E3D4;
+  --color-chip: #F3EFE0;
   --color-cover: #F2EEDF;
-  --color-accent: #8A5A14;
+  --color-accent: #9A7226;
+  --color-highlight: #F2D718;
 
   /* Fonts: Inter for text, Lora for headings and navigation */
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-serif: var(--font-lora), Georgia, serif;
 
   /* Radii: sm 12, md 20, pill 999 */
-  --radius-sm: 12px;
-  --radius-md: 20px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
   --radius-pill: 999px;
 }
 
@@ -34,7 +35,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("/paper.webp") center / cover no-repeat;
+  background: #cfc08a url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .018' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23f1e4ae' surfaceScale='4'%3E%3CfeDistantLight azimuth='40' elevation='56'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 html {
   overscroll-behavior-y: none;
@@ -65,4 +66,37 @@ html {
   html {
     scroll-behavior: smooth;
   }
+}
+
+
+/* Dashed "next case" card: bars draw themselves, heading has a blinking caret */
+@keyframes draw {
+  0% { transform: scaleX(0); opacity: 0; }
+  15% { opacity: 1; }
+  40%, 85% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.wf-bar {
+  position: absolute;
+  border-radius: 6px;
+  background: #e6d9a8;
+  transform-origin: left;
+  animation: draw 5s infinite;
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 3px;
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-bar { animation: none; opacity: 1; }
+  .caret::after { animation: none; }
 }

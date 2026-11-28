@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { Section } from "@/components/ui/Section";
 import { InfoCard } from "@/components/ui/InfoCard";
-import { CoverImage } from "@/components/ui/CoverImage";
-import { Facts, projectFacts } from "@/components/ui/Facts";
+import { Facts } from "@/components/ui/Facts";
 import { ProjectCard } from "@/components/cards/ProjectCard";
+import { WipCard } from "@/components/cards/WipCard";
 import { getAllProjects } from "@/lib/content/projects";
 import { home } from "@/lib/content/home";
 import { getSiteSettings } from "@/lib/content/settings";
@@ -15,7 +15,6 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 export default async function HomePage() {
   const projects = await getAllProjects();
   const selected = projects.filter((p) => p.featured);
-  const featured = selected[0];
   const settings = await getSiteSettings();
 
   const contactLinks = [
@@ -25,22 +24,35 @@ export default async function HomePage() {
     { label: "Download CV", href: settings.links.cv },
   ].filter((l) => l.href);
 
+  // The dashed card shows only where the grid row would be incomplete:
+  // 2 columns (600-899px) and 3 columns (900px and wider).
+  const n = selected.length;
+  const show2 = n % 2 !== 0;
+  const show3 = n % 3 !== 0;
+  const wide3 = (3 - (n % 3)) % 3 > 1;
+  const wipVisibility = [
+    "hidden",
+    show2 ? "min-[600px]:flex" : "",
+    show3 ? "min-[900px]:flex" : "min-[900px]:hidden",
+    wide3 ? "min-[900px]:col-span-2" : "",
+  ].join(" ");
+
   return (
     <>
-      <section className="px-6 pb-12 pt-10 md:px-12 md:pb-20 md:pt-16">
-        <div className="flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between">
+      <section className="px-5 pt-[22px] md:px-10">
+        <div className="grid items-end gap-[30px] md:grid-cols-[1.25fr_1fr]">
           <div>
-            <h1 className="max-w-3xl text-[28px] font-bold italic leading-tight md:text-5xl">
+            <h1 className="text-[clamp(26px,4.6vw,46px)] font-extrabold italic leading-[1.08] tracking-[-0.025em]">
               {home.hero.headline}{" "}
-              <span className="text-muted">{home.hero.accent}</span>
+              <span className="text-[#5c5a52]">{home.hero.accent}</span>
             </h1>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mb-3.5 mt-[26px] flex flex-wrap gap-2.5">
               <Button href="/#work">View projects</Button>
               <Button href="/#contact" variant="outline">
                 Contact
               </Button>
             </div>
-            <p className="mt-4 text-xs text-muted">{home.hero.status}</p>
+            <p className="mb-7 text-[11px] text-muted">{home.hero.status}</p>
           </div>
           <Image
             src="/img/avatarfoto.png"
@@ -48,17 +60,29 @@ export default async function HomePage() {
             width={4347}
             height={4769}
             priority
-            sizes="(min-width: 768px) 330px, 210px"
-            className="h-auto w-[210px] shrink-0 self-center md:w-[330px] md:self-auto"
+            sizes="300px"
+            className="h-auto w-[min(100%,300px)] justify-self-end"
           />
         </div>
       </section>
 
-      <Section id="work" title="Selected work" intro={home.workIntro}>
-        <div className="grid gap-6 md:grid-cols-3">
+      <Section
+        id="work"
+        title="Selected work"
+        intro={`${n} ${n === 1 ? "project" : "projects"}, from research to interface. Open one to read the case.`}
+      >
+        <div className="grid grid-cols-1 gap-4 min-[600px]:grid-cols-2 min-[900px]:grid-cols-3">
           {selected.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
+          {n > 0 && (
+            <WipCard
+              number={n + 1}
+              email={settings.links.email}
+              wide={wide3}
+              className={wipVisibility}
+            />
+          )}
         </div>
       </Section>
 
@@ -67,7 +91,7 @@ export default async function HomePage() {
         title="What I do"
         intro="Four areas I work in, from the first sketch to a design system developers can use."
       >
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3.5 min-[700px]:grid-cols-2">
           {home.whatIDo.map((item, i) => (
             <InfoCard
               key={item.title}
@@ -77,7 +101,7 @@ export default async function HomePage() {
             />
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
           <span className="text-xs text-muted">Tools</span>
           {home.tools.map((t) => (
             <Tag key={t}>{t}</Tag>
@@ -85,48 +109,12 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {featured && (
-        <Section
-          id="featured"
-          title={`Featured case: ${featured.title}`}
-          intro={featured.shortDescription}
-        >
-          <CoverImage
-            src={featured.coverImage?.src}
-            alt={featured.coverImage?.alt ?? ""}
-            label="Cover image: key screens"
-            aspect="aspect-[16/9]"
-            sizes="(min-width: 1304px) 1200px, 100vw"
-          />
-          <div className="mt-6">
-            <Facts items={projectFacts(featured)} />
-          </div>
-          {featured.overview && (
-            <p className="mt-6 max-w-3xl">{featured.overview}</p>
-          )}
-          <div className="mt-6">
-            {featured.caseStudySlug ? (
-              <Button
-                href={`/case-studies/${featured.caseStudySlug}`}
-                variant="outline"
-              >
-                Read case study &rarr;
-              </Button>
-            ) : (
-              <Button href={`/projects/${featured.slug}`} variant="outline">
-                View project &rarr;
-              </Button>
-            )}
-          </div>
-        </Section>
-      )}
-
       <Section
         id="how-i-work"
         title="How I work"
         intro="A simple loop I repeat on every project."
       >
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="grid gap-3.5 min-[700px]:grid-cols-4">
           {home.howIWork.map((step, i) => (
             <InfoCard
               key={step.title}
@@ -168,7 +156,7 @@ export default async function HomePage() {
         intro="Open to internships in UX/UI and product design."
       >
         {contactLinks.length > 0 && (
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {contactLinks.map((l, i) => (
               <Button
                 key={l.label}

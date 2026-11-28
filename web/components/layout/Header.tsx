@@ -18,18 +18,18 @@ export function Header({ name, items }: { name: string; items: Item[] }) {
   }, [open]);
 
   return (
-    <header className="px-6 py-5 md:px-12">
+    <header className="px-5 py-5 md:px-10">
       <div className="flex items-center justify-between">
-        <Link href="/" className="font-serif text-xl md:text-2xl">
+        <Link href="/" className="font-serif text-[15px]">
           {name}
         </Link>
 
         <nav
           aria-label="Main"
-          className="hidden gap-8 font-serif text-xl md:flex"
+          className="hidden gap-[22px] font-serif text-[15px] md:flex"
         >
           {items.map((item) => (
-            <Link key={item.label} href={item.href} className="hover:underline">
+            <Link key={item.label} href={item.href} className="underline-offset-4 hover:underline hover:decoration-highlight hover:decoration-2">
               {item.label}
             </Link>
           ))}

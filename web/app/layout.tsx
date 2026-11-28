@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
 import "./globals.css";
-import { Shell } from "@/components/layout/Shell";
+
 import { getSiteSettings } from "@/lib/content/settings";
 import { siteConfig } from "@/lib/site";
 
@@ -47,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${lora.variable}`}>
       <body className="font-sans antialiased">
-        <Shell>{children}</Shell>
+        {children}
       </body>
     </html>
   );

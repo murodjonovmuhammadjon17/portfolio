@@ -1,5 +1,17 @@
-export function Tag({ children }: { children: React.ReactNode }) {
+export function Tag({
+  children,
+  small = false,
+}: {
+  children: React.ReactNode;
+  small?: boolean;
+}) {
   return (
-    <span className="rounded-pill bg-chip px-3 py-1 text-xs">{children}</span>
+    <span
+      className={`rounded-pill bg-chip ${
+        small ? "px-[9px] py-0.5 text-[10px]" : "px-2.5 py-[3px] text-xs"
+      }`}
+    >
+      {children}
+    </span>
   );
 }

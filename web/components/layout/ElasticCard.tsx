@@ -110,7 +110,7 @@ export function ElasticCard({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={ref}
-      className="mx-auto max-w-[1304px] overflow-hidden rounded-md bg-surface will-change-transform"
+      className="mx-auto max-w-[980px] overflow-hidden rounded-sm bg-surface shadow-[0_2px_0_rgba(0,0,0,.04),0_24px_60px_rgba(70,50,10,.28)] will-change-transform"
     >
       {children}
     </div>

@@ -7,11 +7,11 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center rounded-pill px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center rounded-pill border-[1.5px] border-ink px-[18px] py-[9px] text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const styles = {
   primary: "bg-ink text-surface hover:bg-muted",
-  outline: "border border-ink text-ink hover:bg-chip",
+  outline: "bg-surface text-ink hover:bg-chip",
 };
 
 export function Button({ href, variant = "primary", children }: Props) {
